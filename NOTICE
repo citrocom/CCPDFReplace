@@ -1,0 +1,30 @@
+CCPDFReplace - PDF text replacement tool for Windows
+Copyright (C) 2026 Markus Debus, CITRO Computer
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See the file LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Additional term according to section 7(b) of the GNU GPL version 3 (attribution):
+  Any work that uses, contains or is derived from CCPDFReplace, in source or compiled form, must retain
+  this NOTICE file and must name the project as "CCPDFReplace - Markus Debus, CITRO Computer" in its
+  documentation, and, if the work has an "About" dialog or a similar display of credits, also there.
+  The copyright and SPDX headers in the source files must not be removed.
+
+Third-party components:
+  The source code in this repository contains no third-party code. The only dependency is the .NET
+  base class library (for example System.IO.Compression.ZLibStream for FlateDecode).
+  src/CCPDFReplace/Pdf/StandardFonts.cs contains glyph widths taken from the Adobe core font metrics
+  (AFM files) of the 14 standard PDF fonts, Copyright (c) 1985-1997 Adobe Systems Incorporated. Adobe
+  permits the use, copying and distribution of these metrics provided that its copyright notice is kept.
+  The self-contained Windows executable (distributed separately, not part of the source tree) embeds
+  the .NET runtime and base class library, Copyright (c) .NET Foundation and Contributors, MIT License,
+  see https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+  The test project (tests/, not part of the program and not part of the executable) uses the NuGet packages
+  xUnit (Apache-2.0), Microsoft.NET.Test.Sdk (MIT), xunit.runner.visualstudio (Apache-2.0) and PdfPig
+  (Apache-2.0), which are downloaded when the tests are built. The file
+  tests/CCPDFReplace.Tests/Support/StandardFontWidths.cs contains the published Adobe core font metrics (AFM,
+  Copyright Adobe Systems Incorporated) for the standard PDF fonts.

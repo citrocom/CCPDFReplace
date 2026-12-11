@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+artifacts/
+
+# IDE files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Compiled executables are distributed through GitHub Releases, not committed
+*.exe
+*.pdb
+
+# Default output name of the tool (<input>_new.pdf) - never commit test results by accident
+*_new.pdf

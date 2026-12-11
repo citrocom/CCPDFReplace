@@ -1,0 +1,40 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Markus Debus, CITRO Computer. GPL-3.0-or-later with an additional attribution term
+  according to GPLv3 section 7(b), see LICENSE and NOTICE.
+
+  Test project for CCPDFReplace. Run it from the repository root with:   dotnet test
+
+  The tests create synthetic PDF files with invented data, run the real command-line program on them and check
+  the result. To check the result independently of the code under test, a second PDF reader (PdfPig) is used.
+  PdfPig and xUnit are used by the tests ONLY; they are not part of the program and not part of the EXE.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>CCPDFReplace.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="PdfPig" Version="0.1.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The program under test. It is started as a separate process, exactly like a user would start it. -->
+    <ProjectReference Include="../../src/CCPDFReplace/CCPDFReplace.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The checked-in sample PDFs are copied next to the test assembly. -->
+    <None Include="../TestData/**/*.pdf" Link="TestData/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
